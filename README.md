@@ -1,14 +1,13 @@
 # Heat MPI
 
-**A reproducible study of heat diffusion with C and MPI.**
+I built two C solvers for the 2D heat equation. The serial version updates the
+whole grid. The MPI version splits it into rows and exchanges boundary rows
+between ranks.
 
-A serial reference and a distributed row-decomposed solver evolve the same
-2-D heat equation. Analytical checks, independent small-grid expectations and
-complete-field comparisons make numerical correctness visible before performance.
-
-An educational HPC project with passing Linux validation for Open MPI and MPICH.
-See [validation](docs/validation.md) for evidence and scope.
-Multi-node performance remains unverified.
+The tests compare complete sine and impulse fields against independent
+references. They cover up to four MPI ranks, including uneven row splits and
+cases where a rank owns just one row. The [Linux checks](docs/validation.md)
+passed with both Open MPI and MPICH. The performance measurements are local.
 
 ## Quick start
 
@@ -78,8 +77,9 @@ The current Makefile does not fingerprint command-line build-variable changes.
 
 The Ubuntu workflow targets both Open MPI and MPICH. Each job builds from scratch,
 runs the numerical suite and serial sanitizers, exercises benchmark reproduction,
-and saves logs tied to the tested commit. See [GitHub readiness](docs/github-readiness.md)
-for the current execution status and [contribution guidance](CONTRIBUTING.md).
+and saves logs tied to the tested commit. See the
+[GitHub workflow](https://github.com/MAlazmii/heat-mpi/actions/workflows/ci.yml)
+and [contribution guidance](CONTRIBUTING.md).
 
 ## Scope and ownership
 

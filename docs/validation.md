@@ -5,7 +5,7 @@ Date: 6 November 2026. Source and executable hashes are stored with local result
 
 | Requirement | Status | Evidence / limit |
 |---|---|---|
-| Original coursework protection | PASS for this implementation | New project only; no recovered source copied or modified |
+| Implementation provenance | Independent project | No coursework source copied or modified |
 | Mathematical specification | PASS | numerics.md: equations, boundary conditions, timestep, independent references |
 | Compiler diagnostics | PASS on Mac and Linux | Both builds use Wall/Wextra/Wpedantic/Wconversion/Wshadow/Werror |
 | Serial/MPI correctness | PASS on Mac and Linux | Full-field sine and impulse tests, 1/2/3/4 ranks, uneven partitions and one-row slabs |
@@ -16,7 +16,7 @@ Date: 6 November 2026. Source and executable hashes are stored with local result
 | Multi-node / native cluster performance | NOT RUN | No cluster performance claims |
 | Clean rebuild | PASS on Linux | Each MPI job builds from scratch before running all seven test methods |
 | Remote Linux workflow | PASS for recorded source fingerprints | Ubuntu 24.04 / Open MPI and Ubuntu 26.04 / MPICH; run details below |
-| Public license | MIT | Owner selected the license and authorized publication; exact revision checks are required before publication |
+| License | MIT | [License text](../LICENSE) |
 
 The static independent review found no blocking stencil, halo, decomposition or
 gathering issue. It identified compiler-provenance and discarded-test-log defects
@@ -31,10 +31,10 @@ No numerical test guarantees correctness for every allowed grid/step combination
 The 10-million-cell cap is a safety bound, not a verified performance envelope.
 Local AddressSanitizer coverage does not claim instrumented MPI-library coverage.
 
-GitHub-preparation review: expanded Ubuntu coverage to Open MPI and MPICH, with
-always-uploaded logs/manifests. A failing-command regression test reproduced lost
-benchmark diagnostics and passed after correction. Benchmark snapshots now retain
-partial samples with status incomplete; only a finished run is marked complete.
+Ubuntu checks cover Open MPI and MPICH and upload logs and build manifests even
+when a job fails. A regression test caught lost benchmark diagnostics and
+passed after the fix. If a benchmark stops early, its saved samples remain
+marked incomplete.
 
 ## Native Linux evidence
 
@@ -58,7 +58,6 @@ broken package is supported. Numerical tolerances were not relaxed.
 
 Machine-readable evidence: `results/linux-validation-summary.json`. Full downloaded
 artifacts are retained locally under `results/ci/`; GitHub retains each for 14 days.
-No paid usage, subscription, spending-limit increase or premium runner was enabled.
 
 ## Local review on 17 November 2026
 
