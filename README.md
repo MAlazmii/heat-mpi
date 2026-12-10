@@ -9,6 +9,12 @@ references. They cover up to four MPI ranks, including uneven row splits and
 cases where a rank owns just one row. The [Linux checks](docs/validation.md)
 passed with both Open MPI and MPICH. The performance measurements are local.
 
+![Three serial solver snapshots show the centre cooling at steps 0, 1,000 and 2,000 on a 63 by 47 interior grid.](docs/images/diffusion-stages.png)
+
+The run starts from a sine field on a unit square with fixed zero-temperature
+edges. All three snapshots use the same dimensionless 0–1 scale.
+[Watch the solver animation](https://github.com/MAlazmii/MAlazmii/blob/main/assets/heat-mpi-diffusion.gif).
+
 ## Quick start
 
 Requires a C11 compiler, an MPI implementation, Make and Python 3.10+.
@@ -33,11 +39,9 @@ Steps may be zero. Each run prints one JSON timing/error record on rank zero.
 `continuum_linf` is a discretization error measurement for sine, or `null` for
 impulse; it is not a general pass/fail correctness certificate.
 
-![Actual serial heat-diffusion output](docs/images/diffusion.png)
-
-Install the optional plotting dependencies with `python3 -m pip install -r requirements-plot.txt`
-(Python 3.11+) and recreate this illustration with `python3 scripts/plot_field.py NEW.png`.
-Both panels use the same temperature scale.
+To recreate the [original two-panel figure](docs/images/diffusion.png), install
+the optional plotting dependencies with `python3 -m pip install -r requirements-plot.txt`
+(Python 3.11+) and run `python3 scripts/plot_field.py NEW.png`.
 
 ## How it works
 
