@@ -18,6 +18,8 @@ The run starts from a sine field on a unit square with fixed zero-temperature
 edges. All three snapshots use the same dimensionless 0–1 scale.
 [Watch the solver animation](https://github.com/MAlazmii/MAlazmii/blob/main/assets/heat-mpi-diffusion.gif).
 
+[Download Heat MPI v0.1.2](https://github.com/MAlazmii/heat-mpi/releases/tag/v0.1.2)
+
 ## Quick start
 
 Requires a C11 compiler, an MPI implementation, Make and Python 3.10+.
@@ -42,9 +44,19 @@ Steps may be zero. Each run prints one JSON timing/error record on rank zero.
 `continuum_linf` is a discretization error measurement for sine, or `null` for
 impulse; it is not a general pass/fail correctness certificate.
 
-To recreate the [original two-panel figure](docs/images/diffusion.png), install
-the optional plotting dependencies with `python3 -m pip install -r requirements-plot.txt`
-(Python 3.11+) and run `python3 scripts/plot_field.py NEW.png`.
+## Recreate the figures
+
+With Python 3.11 or later and a C11 compiler, run:
+
+```sh
+python3 -m pip install -r requirements-plot.txt
+python3 scripts/render_readme_figures.py regenerated-readme-figures
+```
+
+The script builds the serial solver in a temporary directory and writes the
+desktop and phone PNGs to the new output directory. Use `--cc clang` to select
+a different C compiler. For the [original two-panel figure](docs/images/diffusion.png),
+build the solver with `make CC=mpicc` and run `python3 scripts/plot_field.py NEW.png`.
 
 ## How it works
 
