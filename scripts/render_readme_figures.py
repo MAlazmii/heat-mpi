@@ -1,4 +1,4 @@
-"""Run the serial C solver and render both three-snapshot README figures."""
+"""Run the serial C solver and render the diffusion figures."""
 
 import argparse
 import csv
@@ -98,9 +98,33 @@ def phone_figure(output, fields):
     image.save(output / "diffusion-stages-mobile.png", optimize=True)
 
 
+def compact_figure(output, fields):
+    fig = plt.figure(figsize=(8, 6), dpi=100, facecolor=PAPER)
+    fig.text(.075, .891, "Heat diffusion", color=INK, size=28, weight="bold")
+    fig.text(.075, .815, f"{NX} × {NY} interior grid · serial solver", color=MUTED, size=16)
+    for x, step in [(0.075, STEPS[0]), (0.545, STEPS[-1])]:
+        field = fields[step]
+        panel = fig.add_axes([x, .251, .38, .507])
+        panel.imshow(field, origin="lower", cmap="inferno", vmin=0, vmax=1,
+                     interpolation="nearest", extent=(0, 1, 0, 1))
+        panel.set_axis_off()
+        fig.text(x + .19, .212, f"Step {step:,}", color=INK, size=17,
+                 weight="bold", ha="center", va="center")
+
+    scale = fig.add_axes([.234, .112, .532, .023])
+    scale.imshow(np.linspace(0, 1, 256)[None, :], aspect="auto", cmap="inferno",
+                 vmin=0, vmax=1, interpolation="nearest", extent=(0, 1, 0, 1))
+    scale.set_axis_off()
+    fig.text(.206, .123, "0", ha="right", va="center", color=MUTED, size=15)
+    fig.text(.794, .123, "1", ha="left", va="center", color=MUTED, size=15)
+    fig.text(.5, .056, "Temperature (dimensionless)", ha="center", color=MUTED, size=15)
+    fig.savefig(output / "heat-readme.png", pil_kwargs={"optimize": True})
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path, help="new directory for the two PNGs")
+    parser.add_argument("output", type=Path, help="new directory for the diffusion PNGs")
     parser.add_argument("--cc", default="cc", help="C11 compiler executable")
     args = parser.parse_args()
     fields = serial_fields(args.cc)
@@ -108,6 +132,7 @@ def main():
     args.output.mkdir()
     wide_figure(args.output, fields)
     phone_figure(args.output, fields)
+    compact_figure(args.output, fields)
 
 
 if __name__ == "__main__":
