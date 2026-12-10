@@ -9,7 +9,10 @@ references. They cover up to four MPI ranks, including uneven row splits and
 cases where a rank owns just one row. The [Linux checks](docs/validation.md)
 passed with both Open MPI and MPICH. The performance measurements are local.
 
-![Three serial solver snapshots show the centre cooling at steps 0, 1,000 and 2,000 on a 63 by 47 interior grid.](docs/images/diffusion-stages.png)
+<picture>
+  <source media="(max-width: 767px)" srcset="docs/images/diffusion-stages-mobile.png">
+  <img src="docs/images/diffusion-stages.png" alt="Three serial solver snapshots show the centre cooling at steps 0, 1,000 and 2,000 on a 63 by 47 interior grid.">
+</picture>
 
 The run starts from a sine field on a unit square with fixed zero-temperature
 edges. All three snapshots use the same dimensionless 0–1 scale.
