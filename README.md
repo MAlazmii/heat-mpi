@@ -9,10 +9,13 @@ references. They cover up to four MPI ranks, including uneven row splits and
 cases where a rank owns just one row. The [Linux checks](docs/validation.md)
 passed with both Open MPI and MPICH. The performance measurements are local.
 
-<img src="docs/images/heat-readme.png" alt="The 63 by 47 interior grid at step 0 and step 2,000. Both snapshots use the same temperature scale, so the darker centre shows cooling." width="600">
+<picture>
+  <source media="(max-width: 767px)" srcset="docs/images/diffusion-stages-mobile.png">
+  <img src="docs/images/diffusion-stages.png" alt="Three serial solver snapshots show the centre cooling at steps 0, 1,000 and 2,000 on a 63 by 47 interior grid.">
+</picture>
 
 The run starts from a sine field on a unit square with fixed zero-temperature
-edges. Both snapshots use the same dimensionless 0–1 scale.
+edges. All three snapshots use the same dimensionless 0–1 scale.
 [Watch the solver animation](https://github.com/MAlazmii/MAlazmii/blob/main/assets/heat-mpi-diffusion.gif).
 
 [Download Heat MPI v0.1.2](https://github.com/MAlazmii/heat-mpi/releases/tag/v0.1.2)
@@ -51,8 +54,7 @@ python3 scripts/render_readme_figures.py regenerated-readme-figures
 ```
 
 The script builds the serial solver in a temporary directory and writes the
-README figure and its three-snapshot variants to the new output directory.
-Use `--cc clang` to select
+desktop and phone PNGs to the new output directory. Use `--cc clang` to select
 a different C compiler. For the [original two-panel figure](docs/images/diffusion.png),
 build the solver with `make CC=mpicc` and run `python3 scripts/plot_field.py NEW.png`.
 
