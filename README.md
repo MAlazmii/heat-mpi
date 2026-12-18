@@ -6,8 +6,10 @@ between ranks.
 
 The tests compare complete sine and impulse fields against independent
 references. They cover up to four MPI ranks, including uneven row splits and
-cases where a rank owns just one row. The [Linux checks](docs/validation.md)
-passed with both Open MPI and MPICH. The performance measurements are local.
+cases where a rank owns just one row. All seven tests passed on Linux with both
+Open MPI and MPICH. The performance measurements are local.
+
+[Serial and MPI solvers](src/heat.c) · [Tests](tests/) · [Validation notes](docs/validation.md) · [Linux results (JSON)](results/linux-validation-summary.json)
 
 <picture>
   <source media="(max-width: 767px)" srcset="docs/images/diffusion-stages-mobile.png">
