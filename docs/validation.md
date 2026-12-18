@@ -56,8 +56,9 @@ The Ubuntu 24.04 MPICH package failed due to its documented PMI configuration de
 The supported MPICH test environment is Ubuntu 26.04; no claim is made that the
 broken package is supported. Numerical tolerances were not relaxed.
 
-Machine-readable evidence: `results/linux-validation-summary.json`. Full downloaded
-artifacts are retained locally under `results/ci/`; GitHub retains each for 14 days.
+The [Linux validation summary](../results/linux-validation-summary.json) records the
+results for both MPI implementations. Full artifacts are stored locally under
+`results/ci/`. GitHub retains each artifact for 14 days.
 
 ## Local review on 17 November 2026
 
